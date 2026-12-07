@@ -28,23 +28,25 @@ int main(int ac, char *av[]) {
   using Real = double;
 
   int res = 0;
-  int n, m, k;
+  int n, m, k, p;
   double seconds;
-  if (ac != 4 && ac != 5) {
-    std::cerr << "To start program write: linear_solver n m k [filename]\n";
+  if (ac != 5 && ac != 6) {
+    std::cerr << "To start program write: linear_solver n m k p [filename]\n";
     return 1;
   }
 
-  if (!str_to_int(av[1], n) || !str_to_int(av[2], m) || !str_to_int(av[3], k)) {
+  if (!str_to_int(av[1], n) || !str_to_int(av[2], m) || !str_to_int(av[3], k) ||
+      !str_to_int(av[4], p)) {
     std::cerr << "Wrong type of argument\n";
     return 1;
   }
-  if (n == 0 || k > 4 || (k == 0 && ac != 5) || (k != 0 && ac != 4)) {
+  if (n == 0 || k > 4 || (k == 0 && ac != 6) || (k != 0 && ac != 5) || p < 1 ||
+      p > 1000) {
     std::cerr << "I want n > 0, k from 0 to 4, please write filename only if k "
-                 "= 0.\n";
+                 "= 0. And p from 1 to 1000.\n";
     return 1;
   }
-  const char *filename = (k == 0) ? av[4] : "";
+  const char *filename = (k == 0) ? av[5] : "";
 
   const std::size_t size = static_cast<std::size_t>(n);
   if (size > SIZE_MAX / size) {
@@ -69,7 +71,8 @@ int main(int ac, char *av[]) {
     print_matrix(size, size, a.data(), m);
 
     auto start = std::chrono::steady_clock::now();
-    res = solve(size, a.data(), b.data(), x.data());
+    res =
+        solve(size, a.data(), b.data(), x.data(), static_cast<std::size_t>(p));
     auto end = std::chrono::steady_clock::now();
     if (res != 0) {
       std::cerr << "Cannot solve the system\n";
@@ -82,7 +85,8 @@ int main(int ac, char *av[]) {
 
     initialize_matrix(size, k, filename, a.data());
     std::cout << "Relative residual: "
-              << relative_residual(size, a.data(), right_b.data(), x.data())
+              << relative_residual(size, a.data(), right_b.data(), x.data(),
+                                   static_cast<std::size_t>(p))
               << "\n";
     std::cout << "Solution error: " << solution_error(size, x.data()) << "\n";
 
