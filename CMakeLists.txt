@@ -5,6 +5,9 @@ add_executable(linear_solver
     src/main.cpp
 )
 
+find_package(Threads REQUIRED)
+target_link_libraries(linear_solver PRIVATE Threads::Threads)
+
 target_compile_features(linear_solver PRIVATE cxx_std_17)
 set_target_properties(linear_solver PROPERTIES CXX_EXTENSIONS OFF)
 

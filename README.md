@@ -1,10 +1,24 @@
-Реализация решения СЛУ методом вращений
+# Linear System Solver
 
-## Как собирать?
-`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`\
-`cmake --build build`
-## Как запускать?
-`cd build/`\
-`./linear solver 1001 3 2`\
-`./linear solver 4 4 ../examples/matrix4.txt`
+Решение СЛУ методом вращений с распараллеливанием.
+
+## Сборка
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+## Запуск
+
+
+```bash
+./build/linear_solver n m k p
+```
+
+Для матрицы из файла (`k = 0`):
+
+```bash
+./build/linear_solver n m 0 p path/to/matrix.txt
+```
 
